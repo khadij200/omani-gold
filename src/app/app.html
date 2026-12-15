@@ -4,7 +4,7 @@
 <main class="bg-white dark:bg-slate-900 min-h-screen transition-colors duration-300">
 
  @if (translatedError()) {
-    <p class="text-red-600 text-center p-4">
+    <p class="text-red-600 dark:text-red-400 text-center p-4">
       {{ translatedError() }}
     </p>
  }
@@ -13,9 +13,11 @@
   </div>
 
   <section id="prices" class="scroll-mt-24 px-4 py-12 md:px-8 lg:px-16">
-    @if (isLoading()) {
+   @if (isLoading()) {
       <p class="text-center text-amber-600 dark:text-amber-300 p-4">
-        جاري تحميل أسعار الذهب...
+        {{ language.currentLanguage() === 'ar'
+          ? 'جاري تحميل أسعار الذهب...'
+          : 'Loading gold prices...' }}
       </p>
     }
 
@@ -43,9 +45,11 @@
 
     @empty {
       @if (!isLoading() && !errorMessage()) {
-      <p class="text-red-600 dark:text-red-400 font-medium">
-        لا توجد أسعار متاحة حاليًا
-      </p>
+        <p class="text-red-600 dark:text-red-400 font-medium">
+          {{ language.currentLanguage() === 'ar'
+            ? 'لا توجد أسعار متاحة حاليًا'
+            : 'No gold prices are currently available' }}
+        </p>
       }
     }
     </div>

@@ -1,151 +1,146 @@
-# Omani Gold
+# Omani Gold - Gold Price Tracker
 
-Omani Gold is a responsive full-stack web application built with Angular 22, Tailwind CSS, and ASP.NET Core Web API using C#.
+## Project Overview
 
-The Angular frontend communicates with the ASP.NET Core backend through HTTP requests to retrieve sample gold prices for different karats in Oman.
+Omani Gold is a responsive web application
+designed to display current and historical
+gold prices in the Sultanate of Oman.
 
-The application provides gold prices for different karats,
-a gold price calculator, a 30-day price trend chart,
-and a historical price table.
-
-**Disclaimer:** All gold prices are sample data for
-demonstration purposes only and do not represent live market prices.
-
-## Features
-
-- Display sample gold prices for 18K, 21K, 22K, and 24K.
-- Calculate estimated gold value based on karat and weight.
-- Display a 30-day gold price trend chart.
-- View historical gold prices with pagination.
-- Responsive design for desktop, tablet, and mobile.
-- Mobile navigation menu.
-- Bilingual support (Arabic RTL / English LTR) with instant language switching.
-- Dark and Light mode with a theme toggle.
+The application is built with Angular and
+integrated with an ASP.NET Core REST API.
 
 ## Technologies Used
 
-- - Angular 22
+- Angular
 - TypeScript
 - HTML5
+- CSS3
 - Tailwind CSS
 - Chart.js
 - ng2-charts
-- Angular Signals
-- ASP.NET Core Web API
-- C#
-- RESTful API
 - Angular HttpClient
+- ASP.NET Core Web API
+- Git and GitHub
 
+## Features
 
-## Installation & Running Instructions
+- Current gold prices in Omani Rials (OMR).
+- Support for 18K, 21K, 22K, and 24K gold.
+- Gold price calculator.
+- Historical prices for the last 30 days.
+- Interactive gold price trend chart.
+- Filtering by gold karat.
+- Pagination for historical records.
+- Arabic and English language support.
+- RTL and LTR layout support.
+- Dark and light modes.
+- Responsive design.
+- Loading states and error handling.
+- REST API integration.
 
-### Prerequisites
+## Prerequisites
 
-Make sure you have the following installed:
-
-- Node.js
+- Node.js compatible with the Angular version.
 - npm
-- Git
-- .NET 10 SDK
+- Angular CLI
+- .NET 10 SDK for the backend API.
 
-### Running the Backend (ASP.NET Core Web API)
+## How to Run
 
-1. Open a terminal in the GoldPriceTrackerAPI project directory.
+### 1. Start the Backend
 
-2. Start the backend server:
-
-   ```bash
-   dotnet run
-
-3. The API should be available at:
-
-http://localhost:5295/api/goldprices
-
-### Installation
-
-This project requires both the **ASP.NET Core Web API (Backend)** and the **Angular Application (Frontend)**.
-
-**Prerequisites:**
-- Node.js and npm
-- .NET 10 SDK
-- Git
-
-#### Step 1: Clone the Backend Repository
-
-Open a terminal and run:
+Open the GoldPriceTrackerAPI project directory.
 
 ```bash
-git clone https://github.com/khadij200/GoldPriceTrackerAPI.git
-```
-
-#### Step 2: Navigate to the Backend Directory
-
-```bash
-cd GoldPriceTrackerAPI
-```
-
-#### Step 3: Start the Backend Server
-
-```bash
+dotnet restore
 dotnet run
 ```
 
-The API will run at:
+Backend API URL:
 
 http://localhost:5295/api/goldprices
 
-Keep this terminal running.
+### 2. Start the Frontend
 
-#### Step 4: Clone the Frontend Repository
+Open the omani-gold project directory.
 
-Open a **new terminal** and run:
-
-```bash
-git clone https://github.com/khadij200/omani-gold.git
-```
-
-#### Step 5: Navigate to the Frontend Directory
+Install dependencies:
 
 ```bash
-cd omani-gold
+npm ci
 ```
 
-#### Step 6: Install Frontend Dependencies
+Run the application:
 
 ```bash
-npm install
+ng serve
 ```
 
-#### Step 7: Start the Angular Application
+Open the following URL in your browser:
+
+http://localhost:4200
+
+## Build
+
+To build the Angular application:
 
 ```bash
-npm start
+ng build
 ```
 
-#### Step 8: Open the Application
+The generated build files are located in
+the dist/omani-gold directory.
 
-Open your browser and visit:
+## Project Structure
 
-http://localhost:4200/
+- components: User interface components.
+- services: API integration and language management.
+- public: Static assets.
+- app.config.ts: Application configuration.
+- app.ts: Root application component.
 
-The Angular frontend will fetch the gold prices from the ASP.NET Core Web API.
+## API Integration
 
-**Important Notes:**
-- Both backend and frontend servers must be running simultaneously.
-- The application uses demonstration data, not live gold market prices.
-- The backend must be accessible at `http://localhost:5295` for the frontend to retrieve gold prices.
+The frontend communicates with the backend
+using Angular HttpClient.
 
-### Production Build
+API endpoints:
 
-To build the application for production, run:
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/goldprices | Current gold prices |
+| GET | /api/goldprices/history | Historical prices |
 
-```bash
-npm run build
-```
-## Source Code Repositories
+## Testing
 
-- Frontend (Angular):
-  https://github.com/khadij200/omani-gold
+- Frontend build: Successful.
+- Backend integration: Verified.
+- Gold calculator: Verified.
+- Input validation: Verified.
+- Historical price filtering: Verified.
+- Pagination: Verified.
+- Price trend chart: Verified.
+- Arabic and English languages: Verified.
+- Dark and light modes: Verified.
+- Responsive layouts: Tested.
+- API failure handling: Verified.
+- Service recovery after page refresh: Verified.
 
-- Backend (ASP.NET Core Web API):
-  https://github.com/khadij200/GoldPriceTrackerAPI
+## Security and Code Quality
+
+- Input validation.
+- Separation of frontend and backend.
+- Restricted CORS configuration on the backend.
+- User-friendly error messages.
+- Reusable Angular components and services.
+- No API keys required by the application.
+
+## Data Disclaimer
+
+All gold prices are demonstration data.
+
+Historical prices are generated programmatically
+and do not represent actual market prices.
+
+This project is intended for educational
+and demonstration purposes.

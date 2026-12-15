@@ -39,10 +39,11 @@ export class App {
 
   language = inject(Language);
 
-  testApi(){
-    this.goldPriceService.getGoldPrices().subscribe({ next: data =>{
+  loadGoldPrices() {
+      this.isLoading.set(true);
+      this.errorMessage.set(null);
+      this.goldPriceService.getGoldPrices().subscribe({ next: data =>{
 
-      console.log(data);
       this.goldPrices = data;
       this.goldPriceService.goldPrices = data;
       this.errorMessage.set(null);
@@ -50,20 +51,17 @@ export class App {
       
     },
 
-    error: (err) => {
-      console.error('Failed to load gold prices:', err);
+    error: () => {
+      this.goldPrices = [];
       this.goldPriceService.goldPrices = [];
-      this.errorMessage.set(
-      this.language.currentLanguage() === 'ar'
-        ? 'يتعذّر تحميل أسعار الذهب، حاول مجددًا'
-        : 'Unable to load gold prices. Please try again.'
-      );
+      this.errorMessage.set('LOAD_FAILED');
       this.isLoading.set(false);
     }
     
   });
   }
+
   ngOnInit() {
-  this.testApi();
+  this.loadGoldPrices();
   }
 }
